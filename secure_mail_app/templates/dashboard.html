@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inbox - SecureMail Pro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <style>
+        body { background-color: #f8f9fa; }
+        .sidebar { min-height: calc(100vh - 56px); background: #ffffff; border-right: 1px solid #e9ecef; }
+        .email-row { cursor: pointer; transition: background-color 0.2s; border-bottom: 1px solid #e9ecef; }
+        .email-row:hover { background-color: #f1f3f5; }
+        .unread { font-weight: bold; background-color: #ffffff; }
+        .read { color: #6c757d; background-color: #f8f9fa; }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand fw-bold" href="#"><i class="bi bi-envelope-paper-fill me-2"></i>SecureMail Pro</a>
+            <div class="d-flex align-items-center">
+                <span class="text-light me-3">Welcome, {{ current_user.name }}</span>
+                <a href="{{ url_for('logout') }}" class="btn btn-outline-light btn-sm">Log Out</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Layout -->
+    <div class="container-fluid">
+        <div class="row">
+            
+            <!-- Sidebar -->
+            <div class="col-md-2 sidebar p-3">
+                <button class="btn btn-primary w-100 mb-4 shadow-sm"><i class="bi bi-pencil-square me-2"></i>Compose</button>
+                <div class="list-group list-group-flush border-0">
+                    <a href="#" class="list-group-item list-group-item-action active rounded border-0 mb-1"><i class="bi bi-inbox me-2"></i>Inbox <span class="badge bg-danger float-end">1</span></a>
+                    <a href="#" class="list-group-item list-group-item-action border-0 mb-1"><i class="bi bi-send me-2"></i>Sent</a>
+                    <a href="#" class="list-group-item list-group-item-action border-0 mb-1"><i class="bi bi-file-earmark me-2"></i>Drafts</a>
+                    <a href="#" class="list-group-item list-group-item-action border-0 mb-1"><i class="bi bi-trash me-2"></i>Trash</a>
+                </div>
+            </div>
+
+            <!-- Email List -->
+            <div class="col-md-10 p-0">
+                <div class="p-3 border-bottom bg-white d-flex justify-content-between align-items-center">
+                    <h5 class="m-0">Inbox</h5>
+                    <div class="btn-group">
+                        <button class="btn btn-light btn-sm border"><i class="bi bi-arrow-clockwise"></i></button>
+                        <button class="btn btn-light btn-sm border"><i class="bi bi-three-dots-vertical"></i></button>
+                    </div>
+                </div>
+                
+                <div class="email-list">
+                    {% for email in emails %}
+                    <div class="p-3 email-row d-flex align-items-center {{ 'unread' if email.unread else 'read' }}">
+                        <div class="me-3 text-muted"><i class="bi bi-star"></i></div>
+                        <div class="col-3 text-truncate">{{ email.sender }}</div>
+                        <div class="col-7 text-truncate">
+                            <span class="badge bg-secondary me-2" style="display: {{ 'inline-block' if email.unread else 'none' }};">New</span>
+                            {{ email.subject }} <span class="text-muted fw-normal ms-2">- Preview of the email body text goes right here...</span>
+                        </div>
+                        <div class="col-2 text-end text-muted small">{{ email.time }}</div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
